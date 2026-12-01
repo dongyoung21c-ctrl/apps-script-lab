@@ -251,6 +251,7 @@
       <a href="#container" data-view="container">컨테이너형 실습</a>
       <a href="#appsheet" data-view="appsheet">AppSheet</a>
       <a href="#examples" data-view="examples">예제 모음</a>
+      <a href="#helps" data-view="helps">기타 도움 사이트</a>
       <a href="#share" data-view="share">함께 공유</a>
     </nav>
   </div>
@@ -263,6 +264,7 @@
   <section class="view" id="view-container"></section>
   <section class="view" id="view-appsheet"></section>
   <section class="view" id="view-examples"></section>
+  <section class="view" id="view-helps"></section>
   <section class="view" id="view-share"></section>
 </main>
 
@@ -1459,6 +1461,29 @@ index.html은 일기장처럼 꾸며 줘.
   },
 
   /* ───────── 예제 모음 ───────── */
+  /* ───────── 기타 도움 사이트 ───────── */
+  helpSites: [
+    {
+      title: '학교생활기록부 기재', desc: '관찰 기록을 바탕으로 생기부 문장 초안을 만드는 도구입니다. AI 문장은 초안이므로 반드시 사실을 확인하고 다듬어 쓰세요.',
+      items: [
+        { title: '하마룸', note: '담임 · 교과 세특 · 초등 평어 등 생기부 초안을 만드는 교사용 AI', url: 'https://hamaroom.com/' },
+        { title: '비바샘 학교생활기록부', note: '비바샘(비상교육)의 학교생활기록부 작성 도움 사이트', url: 'https://schoolrecord.vivasam.com/' },
+        { title: '뤼튼 · 과목별 세특', note: '뤼튼의 과목별 세부능력 및 특기사항 작성 도구', url: 'https://wrtn.ai/tools/67b2e7901b44a4d864b127b2?tool=%EA%B3%BC%EB%AA%A9%EB%B3%84%20%EC%84%B8%ED%8A%B9' }
+      ]
+    },
+    {
+      title: '기타 AI 관련 사이트', desc: '수업 · 업무 · 학생 정서 지원에 쓸 수 있는 AI 서비스입니다.',
+      items: [
+        { title: '호랑에듀', note: '한글로 배우는 AI · 코딩 교육 서비스', url: 'https://app.horang.it/login/general' },
+        { title: '우리아이AI', note: '울산광역시교육청 · 교사가 만든 생성형 AI 교과 수업 도우미', url: 'https://wooriai.use.go.kr/start/agent' },
+        { title: '쉽다AI', note: '교직원 업무용 AI 강의 · 프롬프트와 무료 업무 프로그램 모음', url: 'https://brojun.kr/' },
+        { title: 'inline ai', note: '세특 · 수행평가 · 가정통신문 등 학교 문서 작성을 돕는 교사용 AI 비서', url: 'https://www.inline-ai.com/' },
+        { title: '클래스팅 AI', note: '학습 진단 · 문제 추천과 AI 보조교사 기능의 개인화 학습 플랫폼', url: 'https://www.classting.com/home' },
+        { title: '심스페이스', note: '학생 감정 일기로 학급의 정서 흐름을 살피는 SEL AI 플랫폼', url: 'https://diary.seamspace.me/login' }
+      ]
+    }
+  ],
+
   examples: [
     {
       title: 'Apps Script 웹앱 예제', desc: '클릭하면 실제로 작동하는 완성 웹앱이 열립니다.',
@@ -1935,6 +1960,18 @@ window.CODE_FILES = {"gifted.gs":"/**\n * 2026 영재 이수자 명단 → 학�
         </div>`).join('')}`;
   }
 
+  /* ── 기타 도움 사이트 ── */
+  function renderHelps() {
+    $('#view-helps').innerHTML = `
+      <div class="section-head" style="margin-top:4px"><h2 style="font-size:26px">기타 도움 사이트</h2><p>생활기록부 기재와 수업 · 업무에 도움이 되는 AI 사이트를 모았습니다.</p></div>
+      <div class="callout warn" style="margin-top:14px"><span class="ci">⚠️</span><span>외부 사이트에는 학생 실명 · 성적 · 상담 내용 같은 개인정보를 넣지 마세요. 로그인이 필요하거나 일부 기능이 유료인 곳도 있으니 학교 · 기관 지침을 함께 확인하세요.</span></div>
+      ${D.helpSites.map(g => `
+        <div class="section" style="margin-top:22px">
+          <div class="section-head"><h2 style="font-size:18px">${esc(g.title)}</h2><p>${esc(g.desc)}</p></div>
+          <div class="ex-grid">${g.items.map(it => `<a class="card ex-card help-card" ${ext(it.url)}><b>${esc(it.title)}</b><small>${esc(it.note)}</small><span class="go">바로가기 ↗</span></a>`).join('')}</div>
+        </div>`).join('')}`;
+  }
+
   /* ── SHARE ── */
   const TOOLS = ['Apps Script', 'AppSheet', 'Gemini Canvas', 'AI Studio', '기타'];
   let shareItems = [], shareFilter = '전체', shareQuery = '', shareTimer = null;
@@ -2081,7 +2118,7 @@ window.CODE_FILES = {"gifted.gs":"/**\n * 2026 영재 이수자 명단 → 학�
   function route() {
     const raw = decodeURIComponent(location.hash.replace(/^#/, '')) || 'home';
     const [view, sub] = raw.split('/');
-    const known = ['home', 'vibe', 'standalone', 'container', 'appsheet', 'examples', 'share'];
+    const known = ['home', 'vibe', 'standalone', 'container', 'appsheet', 'examples', 'helps', 'share'];
     const v = known.includes(view) ? view : 'home';
 
     document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === 'view-' + v));
@@ -2094,7 +2131,7 @@ window.CODE_FILES = {"gifted.gs":"/**\n * 2026 영재 이수자 명단 → 학�
       window.scrollTo(0, 0);
     } else {
       if (!rendered[v]) {
-        ({ home: renderHome, appsheet: renderAppSheet, examples: renderExamples, share: renderShare })[v]();
+        ({ home: renderHome, appsheet: renderAppSheet, examples: renderExamples, helps: renderHelps, share: renderShare })[v]();
         rendered[v] = v !== 'share'; // 공유 탭은 들어올 때마다 새로 불러옴
       }
       if (v === 'share' && !rendered.shareName) {

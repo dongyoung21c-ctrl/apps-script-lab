@@ -184,6 +184,7 @@
   .ex-card:hover { text-decoration: none; border-color: #c7d7f5; background: #fafcff; }
   .ex-card b { font-size: 15.5px; }
   .ex-card small { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .as-pick.on { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-soft); background: #fafcff; }
   .ex-card .go { margin-top: auto; padding-top: 10px; font-size: 12.5px; color: var(--blue); font-weight: 700; }
 
   /* ── share ── */
@@ -331,7 +332,7 @@ window.APP_DATA = {
         { text: 'STEP 2 웹앱 만들기: 감정일기 · 소감 나눔함 · 만능 신청서 · 자동 채점 퀴즈 · 학급 투표함 · 실시간 워드클라우드 · 출구 티켓 신호등 · 연수 자동 등록부 · 실행 계정/접근 범위', go: 'container/c-emotion' },
         { text: '평가 기록 남기기: 게임형 문제 → 결과가 시트에 저장', go: 'container/c-game' },
         { text: 'STEP 3 메일 자동 발송: 구글폼 제출 → 설치형 트리거', go: 'container/c-mail' },
-        { text: 'STEP 4 AppSheet 실습 및 Apps Script와 비교 → 작품 공유', go: 'appsheet' },
+        { text: 'STEP 4 AppSheet 실습: 컨설팅 방문 관리 · 과학실 교구 정리 · 2026학년도 예산 정리 → Apps Script와 비교 · 작품 공유', go: 'appsheet' },
         { text: '[전문직] 교육청 업무 자동화: 제출 현황 · 이수증 · 공문 정리 · 방문 일정 · 현황 보고', go: 'container/p-submit' }
       ]
     }
@@ -1686,29 +1687,148 @@ index.html은 일기장처럼 꾸며 줘.
 
   /* ───────── AppSheet ───────── */
   appsheet: {
-    sheetCopy: 'https://docs.google.com/spreadsheets/d/1evkfSJXG1RL1NYe2lzJODGUYsOiGSNv6CYU1KEeGgJk/copy?usp=sharing',
     portfolio: 'https://www.appsheet.com/portfolio/669896389',
-    columns: [
-      ['방문일', 'Date', '날짜 선택 달력이 자동으로 붙음'],
-      ['학교명', 'Text', '자주 쓰는 학교가 정해져 있다면 Enum으로'],
-      ['지원영역', 'Enum', '수업 · 평가 · 에듀테크 · 생활지도 등 선택지로'],
-      ['협의내용', 'LongText', '여러 줄 입력'],
-      ['후속조치', 'LongText', '여러 줄 입력'],
-      ['사진', 'Image', '휴대폰 카메라로 바로 촬영 · 드라이브에 저장']
-    ],
-    steps: [
-      '[서식 시트 복사]로 ‘컨설팅 방문 관리’ 시트 사본을 만듭니다. (방문일 · 학교명 · 지원영역 · 협의내용 · 후속조치 · 사진)',
-      '시트 메뉴 확장 프로그램 → AppSheet → **앱 만들기**를 누릅니다. 처음이면 AppSheet 로그인과 권한 동의가 나옵니다.',
-      'AppSheet가 시트를 읽어 앱을 자동으로 만듭니다. 오른쪽 미리보기에서 바로 앱을 눌러 볼 수 있습니다.',
-      '왼쪽 **Data** → 표의 열 유형(Type)을 아래 표처럼 맞춥니다. 특히 사진 열을 Image로 바꾸면 카메라 촬영 버튼이 생깁니다.',
-      '**Views**에서 보기 형태를 바꿔 봅니다. 예: 방문일 기준 Calendar 보기, 지원영역별 Chart 보기',
-      '미리보기에서 ＋를 눌러 방문 기록을 하나 추가하고, 원본 시트에 한 줄이 생겼는지 확인합니다.',
-      '오른쪽 위 **Share**로 동료에게 공유하거나, 휴대폰에 AppSheet 앱을 설치해 열어 봅니다.'
-    ],
-    prompt:
+    labs: [
+      {
+        id: 'visit', icon: '🗂️', title: '컨설팅 방문 관리 앱', level: '쉬움', time: '20분',
+        summary: '표 하나 · 사진 촬영 · 달력 보기',
+        sheetName: '컨설팅 방문 관리',
+        sheetCopy: 'https://docs.google.com/spreadsheets/d/1evkfSJXG1RL1NYe2lzJODGUYsOiGSNv6CYU1KEeGgJk/copy?usp=sharing',
+        tables: [
+          {
+            name: '방문 기록', rows: [
+              ['방문일', 'Date', '날짜 선택 달력이 자동으로 붙음'],
+              ['학교명', 'Text', '자주 쓰는 학교가 정해져 있다면 Enum으로'],
+              ['지원영역', 'Enum', '수업 · 평가 · 에듀테크 · 생활지도 등 선택지로'],
+              ['협의내용', 'LongText', '여러 줄 입력'],
+              ['후속조치', 'LongText', '여러 줄 입력'],
+              ['사진', 'Image', '휴대폰 카메라로 바로 촬영 · 드라이브에 저장']
+            ]
+          }
+        ],
+        steps: [
+          '[서식 시트 복사]로 ‘컨설팅 방문 관리’ 시트 사본을 만듭니다. (방문일 · 학교명 · 지원영역 · 협의내용 · 후속조치 · 사진)',
+          '시트 메뉴 확장 프로그램 → AppSheet → **앱 만들기**를 누릅니다. 처음이면 AppSheet 로그인과 권한 동의가 나옵니다.',
+          'AppSheet가 시트를 읽어 앱을 자동으로 만듭니다. 오른쪽 미리보기에서 바로 앱을 눌러 볼 수 있습니다.',
+          '왼쪽 **Data** → 표의 열 유형(Type)을 아래 표처럼 맞춥니다. 특히 사진 열을 Image로 바꾸면 카메라 촬영 버튼이 생깁니다.',
+          '**Views**에서 보기 형태를 바꿔 봅니다. 예: 방문일 기준 Calendar 보기, 지원영역별 Chart 보기',
+          '미리보기에서 ＋를 눌러 방문 기록을 하나 추가하고, 원본 시트에 한 줄이 생겼는지 확인합니다.',
+          '오른쪽 위 **Share**로 동료에게 공유하거나, 휴대폰에 AppSheet 앱을 설치해 열어 봅니다.'
+        ],
+        prompt:
 `학교 컨설팅 방문 기록을 관리하는 앱을 만들어 줘.
 방문일, 학교명, 지원영역(수업, 평가, 에듀테크, 생활지도), 협의내용, 후속조치, 현장 사진을 기록하고
 방문일 기준 달력 보기와 지원영역별 건수 차트를 보여 줘.`,
+        more: []
+      },
+      {
+        id: 'science', icon: '🔬', title: '과학실 교구 정리 앱', level: '보통', time: '30분',
+        summary: '교구 목록 + 대여 기록 · 두 표 연결(Ref) · QR 스캔',
+        sheetName: '과학실 교구 정리',
+        sheetCopy: 'https://docs.google.com/spreadsheets/d/16KLr__K7zBp0yw-I9e34KLppwGWIQ9-r0fnKJFzEHUk/copy?usp=sharing',
+        sheetNote: '탭 2개: 교구목록(25종 · 가상 데이터) · 대여기록(9건)',
+        tables: [
+          {
+            name: '교구목록', rows: [
+              ['교구ID', 'Text · Key', '교구마다 하나뿐인 번호(SCI-001). 열 설정에서 Scannable을 켜면 라벨의 QR · 바코드를 카메라로 읽어 바로 찾음'],
+              ['교구명', 'Name · Label', '목록 · 카드에 제목으로 표시'],
+              ['분류', 'Enum', '관찰 · 측정 · 실험기구 · 전기 · 자기 · 빛 · 소리 · 모형 · 안전'],
+              ['보관 위치', 'Enum', '준비실 A~D장 · 과학실 서랍 · 입구 선반 → 위치별로 묶어 보기'],
+              ['수량', 'Number', '숫자 키패드로 입력'],
+              ['상태', 'Enum', '양호 · 수리 필요 · 폐기 예정 → 서식 규칙으로 색 표시'],
+              ['최근 점검일', 'Date', '달력 입력, Initial value에 TODAY()'],
+              ['사진', 'Image', '휴대폰으로 교구 사진 촬영 → 카드 보기 썸네일'],
+              ['비고', 'LongText', '고장 내용 · 주문 메모']
+            ]
+          },
+          {
+            name: '대여기록', rows: [
+              ['대여ID', 'Text · Key', '새 기록은 Initial value에 UNIQUEID()'],
+              ['대여일', 'Date', 'Initial value에 TODAY()'],
+              ['교구ID', 'Ref → 교구목록', '두 표가 연결되어 교구 상세 화면에 ‘대여 기록’ 목록이 자동으로 붙음'],
+              ['사용 학급', 'Text', '예: 5학년 2반'],
+              ['대여 수량', 'Number', '빌려 간 개수'],
+              ['반납 여부', 'Yes/No', '토글 스위치로 반납 체크']
+            ]
+          }
+        ],
+        steps: [
+          '[서식 시트 복사]로 ‘과학실 교구 정리’ 사본을 만듭니다. **교구목록** · **대여기록** 탭 두 개가 들어 있습니다.',
+          '교구목록 탭을 연 상태에서 확장 프로그램 → AppSheet → **앱 만들기**를 누릅니다.',
+          '**Data** → 교구목록 표의 열 유형을 아래 표처럼 맞춥니다. 교구ID가 Key, 교구명이 Label인지 확인합니다.',
+          '**Data** → 표 추가(＋ Add table) → 같은 시트의 **대여기록** 탭을 고릅니다. 대여기록의 **교구ID** 열을 **Ref**(Source table: 교구목록)로 바꿉니다.',
+          '미리보기에서 교구 하나(예: 전자저울)를 눌러 보면 아래에 그 교구의 대여 기록이 붙어 있습니다. 두 표가 연결된 것입니다.',
+          '**Views** → 교구목록 보기를 Gallery(사진 카드)나 Deck으로 바꾸고, Group by에 **보관 위치**를 넣어 위치별로 묶습니다. 대여기록 보기도 하나 만듭니다.',
+          '휴대폰 미리보기에서 ＋로 새 교구를 등록하며 사진을 찍어 보고, 대여기록에 한 건을 추가한 뒤 원본 시트에 줄이 생겼는지 확인합니다.'
+        ],
+        prompt:
+`과학실 교구를 관리하는 앱을 만들어 줘.
+교구ID, 교구명, 분류, 보관 위치, 수량, 상태(양호, 수리 필요, 폐기 예정), 최근 점검일, 사진을 기록하고
+학급별 대여 기록(대여일, 교구, 사용 학급, 대여 수량, 반납 여부)을 따로 관리해 줘.
+보관 위치별로 묶어 보는 화면과 수리가 필요한 교구만 모아 보는 화면도 만들어 줘.`,
+        more: [
+          { title: '점검이 필요한 교구만 모아 보기 (Slice)', where: 'Data → 교구목록 → Slice 추가 → Row filter condition', code: '[상태] <> "양호"', note: '이 슬라이스로 View를 하나 더 만들면 ‘점검할 교구’ 화면이 됩니다.' },
+          { title: '상태에 따라 색 칠하기 (Format rules)', where: 'Format rules → 교구목록 → Condition', code: '[상태] = "수리 필요"', note: '글자색 빨강 · 아이콘 ⚠️. "폐기 예정"은 회색으로 규칙을 하나 더 만들어 보세요.' },
+          { title: '지금 빌려 간 수량 (가상 열)', where: 'Data → 교구목록 → Virtual column 추가 · 이름: 대여 중', code: 'SUM(SELECT([Related 대여기록s][대여 수량], NOT([반납 여부])))', note: '반납하지 않은 대여 수량만 더합니다. 예시 데이터의 전자저울은 4가 나옵니다.' },
+          { title: '남은 수량 (가상 열)', where: 'Data → 교구목록 → Virtual column 추가 · 이름: 남은 수량', code: '[수량] - [대여 중]', note: '전자저울 8개 중 4개 대여 → 남은 수량 4' },
+          { title: '있는 것보다 많이 빌리지 않게 (Valid if)', where: 'Data → 대여기록 → 대여 수량 → Valid if', code: '[_THIS] <= [교구ID].[남은 수량]', note: '남은 수량보다 큰 숫자를 넣으면 저장되지 않습니다.' }
+        ],
+        callout: '사진 열에 찍은 사진은 앱을 만든 사람의 구글 드라이브(appsheet/data 폴더)에 저장됩니다. 학생 얼굴이 나오지 않게 교구만 찍으세요.'
+      },
+      {
+        id: 'budget', icon: '💰', title: '2026학년도 예산 정리 앱', level: '보통', time: '30분',
+        summary: '사업별 예산 + 집행 내역 · 잔액 · 집행률 자동 계산',
+        sheetName: '2026학년도 예산 정리',
+        sheetCopy: 'https://docs.google.com/spreadsheets/d/1cmXJP4xZXLJGnzhSITLGX--QkdV273gzIeemSgYim7U/copy?usp=sharing',
+        sheetNote: '탭 2개: 예산(10개 사업 · 가상 편성액 7,950만 원) · 집행내역(22건)',
+        tables: [
+          {
+            name: '예산', rows: [
+              ['사업코드', 'Text · Key', '사업마다 하나뿐인 번호(B01)'],
+              ['사업명', 'Name · Label', '목록 · 카드에 제목으로 표시'],
+              ['담당 부서', 'Enum', '교무부 · 과학정보부 · 학년부 · 생활인성부 · 방과후부 · 연구부'],
+              ['편성액', 'Price', '₩ 단위와 천 단위 쉼표로 표시'],
+              ['비고', 'LongText', '사업 메모']
+            ]
+          },
+          {
+            name: '집행내역', rows: [
+              ['집행ID', 'Text · Key', '새 기록은 Initial value에 UNIQUEID()'],
+              ['집행일', 'Date', 'Initial value에 TODAY() · 달력 보기의 기준'],
+              ['사업코드', 'Ref → 예산', '어느 사업의 돈인지 연결 → 예산 화면에 집행 목록이 붙음'],
+              ['내용', 'Text', '예: 비커 · 눈금실린더 보충'],
+              ['지출 구분', 'Enum', '물품 구입 · 강사 수당 · 체험학습비 · 운영비'],
+              ['금액', 'Price', '집행 금액'],
+              ['집행 상태', 'Enum', '품의 중 · 집행 완료'],
+              ['영수증', 'Image', '영수증 · 견적서를 휴대폰으로 촬영']
+            ]
+          }
+        ],
+        steps: [
+          '[서식 시트 복사]로 ‘2026학년도 예산 정리’ 사본을 만듭니다. **예산** · **집행내역** 탭 두 개가 들어 있습니다.',
+          '예산 탭을 연 상태에서 확장 프로그램 → AppSheet → **앱 만들기**를 누릅니다.',
+          '**Data** → 예산 표의 열 유형을 아래 표처럼 맞춥니다. 편성액을 **Price**로 바꾸면 ₩와 쉼표가 붙습니다.',
+          '**Data** → 표 추가 → **집행내역** 탭을 고르고, 집행내역의 **사업코드** 열을 **Ref**(Source table: 예산)로 바꿉니다. 예산 표에 ‘Related 집행내역s’ 가상 열이 저절로 생깁니다.',
+          '아래 ‘더 해 보기’의 식으로 예산 표에 **집행액 · 잔액 · 집행률** 가상 열 3개를 만듭니다. 예시 데이터에서 B04 독서교육은 집행률 52%가 나와야 합니다.',
+          '**Views** → 예산은 Deck(잔액 · 집행률 표시), 집행내역은 **Calendar**(집행일)와 **Chart**(지출 구분별 금액) 보기로 만들어 봅니다.',
+          '미리보기에서 ＋로 집행 한 건을 추가하고, 예산 화면의 잔액이 바로 줄어드는지 확인합니다.'
+        ],
+        prompt:
+`2026학년도 학교 예산을 관리하는 앱을 만들어 줘.
+사업별 예산(사업코드, 사업명, 담당 부서, 편성액)과 집행 내역(집행일, 사업, 내용, 지출 구분, 금액, 집행 상태, 영수증 사진)을 따로 기록하고
+사업마다 집행액, 잔액, 집행률을 자동으로 계산해 줘.
+지출 구분별 금액 차트와 집행일 기준 달력 보기도 넣어 줘.`,
+        more: [
+          { title: '집행액 (가상 열 · Price)', where: 'Data → 예산 → Virtual column 추가 · 이름: 집행액', code: 'SUM([Related 집행내역s][금액])', note: '이 사업에 연결된 집행 금액을 모두 더합니다.' },
+          { title: '잔액 (가상 열 · Price)', where: 'Data → 예산 → Virtual column 추가 · 이름: 잔액', code: '[편성액] - [집행액]', note: '집행을 추가하면 바로 줄어듭니다.' },
+          { title: '집행률 (가상 열 · Percent)', where: 'Data → 예산 → Virtual column 추가 · 이름: 집행률 · Type: Percent', code: '[집행액] / [편성액]', note: 'Percent 유형은 0.52를 52%로 보여 줍니다.' },
+          { title: '절반 넘게 쓴 사업 표시 (Format rules)', where: 'Format rules → 예산 → Condition', code: '[집행률] >= 0.5', note: '주황색으로 표시. 연말에는 0.9로 바꿔 ‘거의 다 쓴 사업’을 찾아보세요.' },
+          { title: '품의 중인 건만 보기 (Slice)', where: 'Data → 집행내역 → Slice 추가 → Row filter condition', code: '[집행 상태] = "품의 중"', note: '예시 데이터에서는 3건이 나옵니다.' },
+          { title: '0원 이하 입력 막기 (Valid if)', where: 'Data → 집행내역 → 금액 → Valid if', code: '[_THIS] > 0', note: '' }
+        ],
+        callout: '학교 예산의 공식 기록은 K-에듀파인입니다. 이 앱은 부서 안에서 집행 현황을 빠르게 보는 연습용이며, 실습은 가상 데이터로 하세요.'
+      }
+    ],
     compare: [
       ['만드는 방법', '프롬프트로 코드를 받아 붙여 넣기 (코드 기반)', '시트를 연결하고 열 유형 · 화면을 설정 (노코드)'],
       ['데이터', '구글 시트 (직접 읽고 쓰기)', '구글 시트 (앱이 자동으로 연결)'],
@@ -1784,7 +1904,9 @@ index.html은 일기장처럼 꾸며 줘.
         { title: '자율활동 내용 생성', note: 'Gemini API 키 필요', url: 'https://docs.google.com/spreadsheets/d/1YcidbxCxRXicwbmlcXXiUOVFjyezi13GYPQHSBKfJQo/copy?usp=sharing' },
         { title: '행동특성 생성', note: 'Gemini API 키 필요', url: 'https://docs.google.com/spreadsheets/d/1O8N-rke05QIAFVVhmzFSiNaZFvi-XUOhnz4LtXQGLdM/copy?usp=sharing' },
         { title: '성적 관리 실습 시트', note: '심화 · 1~3반 가상 점수', url: 'https://docs.google.com/spreadsheets/d/1XFf4-HE5yBxVOMY2bfq2Li2eNAlGwO4sMb1pm1keupk/copy' },
-        { title: '컨설팅 방문 관리', note: 'STEP 4 AppSheet', url: 'https://docs.google.com/spreadsheets/d/1evkfSJXG1RL1NYe2lzJODGUYsOiGSNv6CYU1KEeGgJk/copy?usp=sharing' }
+        { title: '컨설팅 방문 관리', note: 'STEP 4 AppSheet', url: 'https://docs.google.com/spreadsheets/d/1evkfSJXG1RL1NYe2lzJODGUYsOiGSNv6CYU1KEeGgJk/copy?usp=sharing' },
+        { title: '과학실 교구 정리', note: 'STEP 4 AppSheet · 교구목록 + 대여기록', url: 'https://docs.google.com/spreadsheets/d/16KLr__K7zBp0yw-I9e34KLppwGWIQ9-r0fnKJFzEHUk/copy?usp=sharing' },
+        { title: '2026학년도 예산 정리', note: 'STEP 4 AppSheet · 예산 + 집행내역', url: 'https://docs.google.com/spreadsheets/d/1cmXJP4xZXLJGnzhSITLGX--QkdV273gzIeemSgYim7U/copy?usp=sharing' }
       ]
     },
     {
@@ -2160,39 +2282,69 @@ window.CODE_FILES = {"gifted.gs":"/**\n * 2026 영재 이수자 명단 → 학�
   }
 
   /* ── APPSHEET ── */
-  function renderAppSheet() {
+  function renderAppSheet(sub) {
     const A = D.appsheet;
+    const lab = A.labs.find(l => l.id === sub) || A.labs[0];
+    const typeTable = t => `
+            <div class="table-wrap"${t !== lab.tables[0] ? ' style="margin-top:12px"' : ''}><table>
+              <tr><th style="width:22%">${esc(t.name)} 열</th><th style="width:22%">유형</th><th>효과</th></tr>
+              ${t.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td><code>${esc(r[1])}</code></td><td>${esc(r[2])}</td></tr>`).join('')}
+            </table></div>`;
     $('#view-appsheet').innerHTML = `
       <div class="card hero">
         <div class="kicker">STEP 4 · 노코드 앱 만들기</div>
-        <h1>AppSheet로 컨설팅 방문 관리 앱 만들기</h1>
+        <h1>AppSheet로 학교 업무 앱 만들기</h1>
         <p class="lead">AppSheet는 구글 시트를 데이터로 삼아 <b>코드 없이</b> 휴대폰 앱을 만들어 주는 도구입니다. Apps Script와 같은 ‘시트 = 데이터베이스’ 구조를 다른 방식으로 만들어 보고 비교해 봅니다.</p>
         <div class="actions" style="margin-top:20px">
-          <a class="btn primary" ${ext(A.sheetCopy)}>📄 서식 시트 복사</a>
           <a class="btn" ${ext(A.portfolio)}>AppSheet 예제 포트폴리오 ↗</a>
           <a class="btn" ${ext('https://www.appsheet.com/')}>AppSheet 열기 ↗</a>
         </div>
       </div>
 
       <div class="section">
-        <div class="section-head"><h2>따라 하기</h2><p>‘컨설팅 방문 관리’ 시트 → 앱</p></div>
+        <div class="section-head"><h2>실습 고르기</h2><p>서식 시트를 복사해 앱으로 만들어 봅니다.</p></div>
+        <div class="ex-grid as-picks">${A.labs.map((l, i) => `
+          <a class="card ex-card as-pick${l === lab ? ' on' : ''}" href="#appsheet/${l.id}">
+            <b>${l.icon} 실습 ${i + 1} · ${esc(l.title)}</b>
+            <small>${esc(l.summary)}</small>
+            <span class="go">${esc(l.level)} · ${esc(l.time)}${l === lab ? ' · 보는 중' : ' →'}</span>
+          </a>`).join('')}
+        </div>
+      </div>
+
+      <div class="section" id="as-follow">
+        <div class="section-head"><h2>${lab.icon} ${esc(lab.title)}</h2><p>‘${esc(lab.sheetName)}’ 시트 → 앱</p></div>
         <div class="card lab" style="padding-top:18px">
-          <ol class="follow">${A.steps.map(s => `<li>${fmt(s)}</li>`).join('')}</ol>
+          <div class="actions" style="margin-bottom:6px">
+            <a class="btn primary" ${ext(lab.sheetCopy)}>📄 서식 시트 복사</a>
+            ${lab.sheetNote ? `<span class="muted" style="font-size:14px">${esc(lab.sheetNote)}</span>` : ''}
+          </div>
+          <ol class="follow">${lab.steps.map(s => `<li>${fmt(s)}</li>`).join('')}</ol>
           <div class="lab-block">
             <h3>열 유형(Type) 설정</h3>
-            <div class="table-wrap"><table>
-              <tr><th>열</th><th>유형</th><th>효과</th></tr>
-              ${A.columns.map(r => `<tr><td><b>${esc(r[0])}</b></td><td><code>${esc(r[1])}</code></td><td>${esc(r[2])}</td></tr>`).join('')}
-            </table></div>
+            ${lab.tables.map(typeTable).join('')}
           </div>
+          ${lab.more.length ? `
+          <div class="lab-block">
+            <h3>더 해 보기 · AppSheet 식</h3>
+            <p class="muted" style="margin:0 0 10px">식을 복사해 알려 준 자리에 붙여 넣으세요. 열 이름이 시트 1행과 한 글자라도 다르면 오류가 납니다.</p>
+            ${lab.more.map((m, i) => `
+            <div class="prompt-box"${i > 0 ? ' style="margin-top:10px"' : ''}>
+              <div class="box-bar"><span class="t">${esc(m.title)}</span><button class="btn sm" data-copy-expr="${i}">복사</button></div>
+              <pre><small class="muted">${esc(m.where)}</small>
+<code>${esc(m.code)}</code>${m.note ? `
+<small class="muted">${esc(m.note)}</small>` : ''}</pre>
+            </div>`).join('')}
+          </div>` : ''}
           <div class="lab-block">
             <h3>선택: Gemini로 앱 만들기</h3>
             <p class="muted" style="margin:0 0 10px">AppSheet 홈에서 Gemini로 앱 만들기를 고르고, 만들고 싶은 앱을 설명하면 표와 화면을 함께 만들어 줍니다.</p>
             <div class="prompt-box">
               <div class="box-bar"><span class="t">앱 설명 예시</span><button class="btn sm" data-copy-as>복사</button></div>
-              <pre>${esc(A.prompt)}</pre>
+              <pre>${esc(lab.prompt)}</pre>
             </div>
           </div>
+          ${lab.callout ? `<div class="callout warn" style="margin-top:22px"><span class="ci">⚠️</span><span>${esc(lab.callout)}</span></div>` : ''}
         </div>
       </div>
 
@@ -2217,7 +2369,8 @@ window.CODE_FILES = {"gifted.gs":"/**\n * 2026 영재 이수자 명단 → 학�
           <a class="btn primary" style="margin-top:16px" ${ext(A.portfolio)}>예제 포트폴리오 열기 ↗</a>
         </div>
       </div>`;
-    $('[data-copy-as]').addEventListener('click', () => copyText(A.prompt, '앱 설명'));
+    $('[data-copy-as]').addEventListener('click', () => copyText(lab.prompt, '앱 설명'));
+    document.querySelectorAll('[data-copy-expr]').forEach(b => b.addEventListener('click', () => copyText(lab.more[+b.dataset.copyExpr].code, '식')));
   }
 
   /* ── EXAMPLES ── */
@@ -2402,14 +2555,17 @@ window.CODE_FILES = {"gifted.gs":"/**\n * 2026 영재 이수자 명단 → 학�
       window.scrollTo(0, 0);
     } else {
       if (!rendered[v]) {
-        ({ home: renderHome, appsheet: renderAppSheet, examples: renderExamples, helps: renderHelps, share: renderShare })[v]();
-        rendered[v] = v !== 'share'; // 공유 탭은 들어올 때마다 새로 불러옴
+        ({ home: renderHome, appsheet: renderAppSheet, examples: renderExamples, helps: renderHelps, share: renderShare })[v](sub);
+        rendered[v] = v !== 'share' && v !== 'appsheet'; // 공유 탭은 새로 불러오고, AppSheet 탭은 고른 실습으로 다시 그림
       }
       if (v === 'share' && !rendered.shareName) {
         const nm = store.get('gas-share-name', '');
         if (nm && $('#sf-name')) $('#sf-name').value = nm;
       }
-      if (v === 'home' && sub) {
+      if (v === 'appsheet' && sub) {
+        const follow = document.getElementById('as-follow');
+        if (follow) setTimeout(() => follow.scrollIntoView({ behavior: 'smooth' }), 30);
+      } else if (v === 'home' && sub) {
         const target = document.getElementById(sub);
         if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 30);
       } else {
